@@ -20,7 +20,7 @@ class HomeHubPage extends StatelessWidget {
     final storage = DetectionStorageService.instance;
     final total = storage.records.length;
     final todayStats = storage.getDailyStats(1, RecordFilter.all).first;
-    final timeline = _groupByDate(storage.getRecentRecords(20));
+    final timeline = _groupByDate(storage.getFilteredRecords(RecordFilter.all));
 
     return CustomScrollView(
       slivers: [
@@ -120,7 +120,12 @@ class HomeHubPage extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(25),
                                 onTap: () {
                                   Navigator.of(context).push(
-                                    MaterialPageRoute(builder: (_) => const ClassSelectionPage()),
+                                    MaterialPageRoute(
+                                      builder: (_) => const CameraDetectionPage(
+                                        selectedClassIndex: null,
+                                        selectedClassName: null,
+                                      ),
+                                    ),
                                   );
                                 },
                                 child: const Center(
@@ -259,7 +264,12 @@ class HomeHubPage extends StatelessWidget {
                         color: AppColors.primaryBlue,
                         onTap: () {
                           Navigator.of(context).push(
-                            MaterialPageRoute(builder: (_) => const ClassSelectionPage()),
+                            MaterialPageRoute(
+                              builder: (_) => const CameraDetectionPage(
+                                selectedClassIndex: null,
+                                selectedClassName: null,
+                              ),
+                            ),
                           );
                         },
                       ),

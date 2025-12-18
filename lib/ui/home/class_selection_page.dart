@@ -39,19 +39,24 @@ class _ClassSelectionPageState extends State<ClassSelectionPage> {
         .where((c) => c.toLowerCase().contains(_query.toLowerCase()))
         .toList();
 
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Farm Animals Explorer',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Select Animal Class'),
+        elevation: 0,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Farm Animals Explorer',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+              ),
             ),
-          ),
           const SizedBox(height: 8),
           TextField(
             decoration: InputDecoration(
@@ -179,7 +184,8 @@ class _ClassSelectionPageState extends State<ClassSelectionPage> {
                 },
               ),
             ),
-        ],
+          ],
+        ),
       ),
     );
   }
